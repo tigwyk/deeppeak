@@ -1,0 +1,1997 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeepSeek off-peak windows · 2027</title>
+  <meta name="description" content="A visual 2027 schedule of DeepSeek API off-peak windows: ordinary weekdays, weekends and Chinese public holidays, in Beijing time.">
+  <meta name="theme-color" content="#F2F4EE">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='5' fill='%23C73524'/%3E%3Crect x='10' y='10' width='44' height='44' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M22 22h8v20h-8zM35 22h8v20h-8z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/noto-serif-sc-subset-0.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face {
+      font-family: "Source Serif 4";
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url("assets/fonts/source-serif-4-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: "Source Serif 4";
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url("assets/fonts/source-serif-4-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "Public Sans";
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url("assets/fonts/public-sans-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: "Public Sans";
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url("assets/fonts/public-sans-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: "Noto Serif SC";
+      font-style: normal;
+      font-weight: 700 900;
+      font-display: swap;
+      src: url("assets/fonts/noto-serif-sc-subset-0.woff2") format("woff2");
+    }
+
+    :root {
+      --paper: #F2F4EE;
+      --paper-hi: #FAFBF7;
+      --ink: #16201D;
+      --muted: #56625C;
+      --line: #C4CEC5;
+      --line-soft: #DCE2DA;
+      --jade: #0C6B57;
+      --jade-deep: #084C3F;
+      --jade-wash: #D8EBE3;
+      --red: #C73524;
+      --red-deep: #9E281B;
+      --peak: #1B2422;
+      --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --sans: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+      --zh: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::selection { background: var(--red); color: var(--paper-hi); }
+
+    a {
+      color: inherit;
+      text-decoration-color: var(--red);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+    a:hover { color: var(--red-deep); text-decoration-thickness: 2px; }
+    :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+    main:focus, .month:focus { outline: none; }
+
+    h1, h2, h3, p, dl, dd, ul, ol { margin: 0; }
+
+    .zh { font-family: var(--zh); font-weight: 700; }
+    .nowrap { white-space: nowrap; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      z-index: 10;
+      padding: 10px 14px;
+      background: var(--ink);
+      color: var(--paper-hi);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .skip-link:focus { top: 12px; }
+    .skip-link:hover { color: var(--paper-hi); }
+
+    .page {
+      width: min(100% - 64px, 1240px);
+      margin-inline: auto;
+    }
+
+    /* Masthead ------------------------------------------------------------ */
+    .masthead { padding-top: 22px; }
+    .masthead-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px 24px;
+      flex-wrap: wrap;
+      padding: 13px 0 11px;
+      border-top: 4px solid var(--red);
+      border-bottom: 1px solid var(--ink);
+    }
+    .pub-name {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 2px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .pub-name .zh {
+      color: var(--red-deep);
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+    .pub-status {
+      color: var(--red-deep);
+      font-weight: 700;
+      letter-spacing: .1em;
+      white-space: nowrap;
+    }
+    .pub-meta {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    /* Hero ---------------------------------------------------------------- */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 20px 40px;
+      padding: 36px 0 34px;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: clamp(3.1rem, 6.9vw, 6rem);
+      line-height: .94;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+    .hero h1 .accent { color: var(--red); }
+    .lead {
+      max-width: 62ch;
+      margin-top: 18px;
+      font-size: clamp(1rem, 1.15vw, 1.125rem);
+      line-height: 1.56;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+    .hero-mark {
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 5px;
+    }
+    .seal {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      width: 64px;
+      padding: 9px 0 10px;
+      background: var(--red);
+      color: var(--paper-hi);
+      font-family: var(--zh);
+      font-weight: 900;
+      font-size: 25px;
+      line-height: 1.04;
+      border-radius: 2px;
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--paper-hi) 55%, transparent);
+      transform: rotate(-2.2deg);
+    }
+    .hero-year {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: clamp(2.5rem, 4.3vw, 4.15rem);
+      line-height: .8;
+      letter-spacing: -.04em;
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Articles ------------------------------------------------------------ */
+    .article {
+      border-top: 1px solid var(--ink);
+      padding: 28px 0 46px;
+    }
+    .article-head {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      column-gap: 20px;
+      align-items: start;
+    }
+    .article-num {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding-top: 2px;
+      min-width: 1em;
+      white-space: nowrap;
+    }
+    .article-num .zh {
+      font-family: var(--zh);
+      font-weight: 900;
+      font-size: clamp(2.2rem, 3.1vw, 2.85rem);
+      line-height: .9;
+      color: var(--red);
+    }
+    .article-index {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      line-height: 1;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .article-head h2 {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: clamp(1.75rem, 2.55vw, 2.2rem);
+      line-height: 1.08;
+      letter-spacing: -.02em;
+      text-wrap: balance;
+    }
+    .deck {
+      max-width: 66ch;
+      margin-top: 7px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+    .article-side {
+      margin-top: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .09em;
+      line-height: 1.5;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .tz-control {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      line-height: 1.2;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .tz-control select {
+      width: 236px;
+      max-width: 100%;
+      min-height: 32px;
+      padding: 4px 8px;
+      border: 1px solid var(--line);
+      border-radius: 1px;
+      background: var(--paper-hi);
+      color: var(--ink);
+      font: 600 12.5px/1.3 var(--sans);
+      letter-spacing: 0;
+      text-transform: none;
+      font-variant-numeric: tabular-nums;
+      color-scheme: light;
+    }
+    .tz-note {
+      margin: 12px 2px 0;
+      max-width: 51ch;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+    .tz-note[hidden],
+    #tz-ref[hidden] { display: none; }
+
+    /* Article 1 — daily belts --------------------------------------------- */
+    .belts {
+      margin-top: 22px;
+      border: 1px solid var(--ink);
+      background: var(--paper-hi);
+    }
+    .belt-row {
+      display: grid;
+      grid-template-columns: 205px minmax(0, 1fr);
+      column-gap: 32px;
+      padding: 22px 24px 20px;
+    }
+    .belt-row + .belt-row { border-top: 1px solid var(--line); }
+    .belt-info h3 {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 1.55rem;
+      line-height: 1.1;
+      letter-spacing: -.015em;
+    }
+    .belt-when {
+      margin-top: 6px;
+      font-size: 12.5px;
+      line-height: 1.42;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+    .belt-figures {
+      display: flex;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .belt-figures div { display: flex; flex-direction: column; }
+    .belt-figures div + div {
+      padding-left: 18px;
+      border-left: 1px solid var(--line);
+    }
+    .belt-figures dt {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+    .belt-figures dd {
+      margin-top: 4px;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 1.65rem;
+      line-height: 1;
+      letter-spacing: -.02em;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .belt-figures div:first-child dd { color: var(--jade-deep); }
+
+    .belt-visual { container-type: inline-size; min-width: 0; }
+    .belt {
+      display: flex;
+      height: 78px;
+      overflow: hidden;
+      background: var(--paper);
+      border-radius: 1px;
+    }
+    .seg {
+      flex: var(--span) 1 0;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 6px;
+      overflow: hidden;
+      text-align: center;
+    }
+    .seg.off { background: var(--jade); color: var(--paper-hi); }
+    .seg.peak { background: var(--peak); color: var(--paper-hi); }
+    .seg-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      line-height: 1.1;
+    }
+    .seg-time {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: .005em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .seg-kind {
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      line-height: 1.1;
+      opacity: .9;
+      white-space: nowrap;
+    }
+    .seg.s2 { padding: 8px 4px; }
+    .seg.s2 .seg-time { font-size: 11px; letter-spacing: -.02em; }
+    .seg.s2 .seg-kind { margin-top: 3px; letter-spacing: .04em; }
+    .seg.s3 .seg-time { font-size: 11.5px; letter-spacing: -.01em; }
+    .seg.s4 .seg-time { font-size: 12.5px; }
+    .seg-short {
+      display: none;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    /* Labels simplify by available width rather than clipping. */
+    @container (max-width: 900px) {
+      .seg.s2 { padding: 8px 2px; }
+      .seg.s2 .seg-time,
+      .seg.s2 .seg-kind { display: none; }
+      .seg.s2 .seg-short { display: inline; }
+    }
+    @container (max-width: 600px) {
+      .seg.s3 { padding: 8px 2px; }
+      .seg.s3 .seg-time { display: none; }
+    }
+    @container (max-width: 480px) {
+      .seg.s4 { padding: 8px 2px; }
+      .seg.s4 .seg-time { display: none; }
+    }
+    @container (max-width: 400px) {
+      .seg.s6 { padding: 8px 2px; }
+      .seg.s6 .seg-time { font-size: 11.5px; letter-spacing: -.02em; }
+      .seg.s6 .seg-kind { margin-top: 3px; font-size: 11px; letter-spacing: .04em; }
+    }
+    @container (max-width: 340px) {
+      .seg.s6 .seg-time { font-size: 11px; letter-spacing: -.04em; }
+      .seg.s6 .seg-kind { letter-spacing: 0; }
+    }
+    @container (max-width: 320px) {
+      .seg.s9 { padding: 8px 2px; }
+      .seg.s9 .seg-time { font-size: 11px; }
+    }
+    @container (max-width: 285px) {
+      .seg.s6 .seg-time { display: none; }
+      .seg.s6 .seg-kind { margin-top: 0; }
+    }
+    @container (max-width: 280px) {
+      .seg.s2,
+      .seg.s3,
+      .seg.s4 { padding: 8px 1px; }
+      .seg.s2 .seg-short,
+      .seg.s3 .seg-kind,
+      .seg.s4 .seg-kind { letter-spacing: 0; }
+    }
+
+    .ticks {
+      position: relative;
+      height: 16px;
+      margin-top: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .02em;
+      line-height: 1.1;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .ticks.has-day { height: 27px; }
+    .ticks > span {
+      position: absolute;
+      left: calc(var(--at) * 1%);
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+    .ticks > span:first-child { transform: none; }
+    .ticks > span:last-child { transform: translateX(-100%); }
+    .tick-day {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .02em;
+      line-height: 1.1;
+      color: var(--muted);
+    }
+
+    .windows {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px 22px;
+      margin-top: 9px;
+    }
+    .windows-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0 2px;
+      min-width: 0;
+    }
+    .key {
+      flex: none;
+      width: 9px;
+      height: 9px;
+      margin-right: 6px;
+    }
+    .key.off { background: var(--jade); }
+    .key.peak { background: var(--peak); }
+    .windows-label {
+      margin-right: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .windows-times {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0 6px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .windows-times i { font-style: normal; color: var(--muted); font-weight: 400; }
+
+    .annex-note {
+      margin: 12px 2px 0;
+      max-width: 51ch;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+
+    /* Article 2 — calendar ------------------------------------------------ */
+    .year-tally {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 26px;
+      margin-top: 3px;
+      text-align: right;
+    }
+    .year-tally div { display: flex; flex-direction: column; }
+    .year-tally dt {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .year-tally dd {
+      margin-top: 4px;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 2rem;
+      line-height: 1;
+      letter-spacing: -.02em;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .year-tally div:last-child dd { color: var(--jade-deep); }
+
+    .legend {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 26px;
+      margin-top: 20px;
+      padding: 13px 0;
+      border-top: 1px solid var(--line-soft);
+      border-bottom: 1px solid var(--line-soft);
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+    .legend li { display: flex; align-items: center; gap: 9px; }
+    .legend strong { color: var(--ink); font-weight: 600; }
+    .swatch {
+      position: relative;
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .swatch.ordinary {
+      background: var(--paper-hi);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+    .swatch.weekend { background: var(--jade-wash); color: var(--jade-deep); }
+    .swatch.holiday { background: var(--red); color: var(--paper-hi); }
+    .swatch.makeup { background: var(--jade-wash); color: var(--jade-deep); }
+    .swatch.makeup .mini-badge {
+      position: absolute;
+      right: 2px;
+      bottom: 2px;
+      display: grid;
+      place-items: center;
+      width: 17px;
+      height: 17px;
+      background: var(--ink);
+      color: var(--paper-hi);
+      font-family: var(--zh);
+      font-weight: 900;
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    .legend-hint {
+      flex: 1 1 240px;
+      margin-top: 8px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+    .calendar-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 20px;
+      margin-top: 10px;
+    }
+    .date-check {
+      flex: none;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      line-height: 1.2;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .date-check input {
+      min-height: 32px;
+      padding: 4px 8px;
+      border: 1px solid var(--line);
+      border-radius: 1px;
+      background: var(--paper-hi);
+      color: var(--ink);
+      font: 600 13px/1.3 var(--sans);
+      letter-spacing: 0;
+      font-variant-numeric: tabular-nums;
+      color-scheme: light;
+    }
+    .date-result {
+      max-width: 78ch;
+      min-height: 1.5em;
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      text-wrap: pretty;
+    }
+    .date-result .zh { color: var(--ink); font-weight: 700; }
+
+    .month-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 12px;
+      margin-top: 14px;
+      padding: 9px 0;
+      border-top: 1px solid var(--line-soft);
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .month-index-label,
+    .month-index {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+    .month-index-label { color: var(--muted); white-space: nowrap; }
+    .month-index { flex: 1 1 260px; min-width: 0; }
+    .month-index ol {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 14px;
+      margin: 0;
+      padding: 0;
+    }
+    .month-index a {
+      display: inline-block;
+      padding: 5px 0;
+      color: var(--ink);
+      text-decoration-color: var(--line);
+    }
+    .month-index a:hover { text-decoration-color: var(--red); }
+
+    .calendar-key {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      margin-top: 18px;
+      padding: 7px 0;
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line-soft);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .02em;
+      line-height: 1.2;
+      color: var(--muted);
+    }
+    .calendar-key .ck-item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .calendar-key .swatch { width: 22px; height: 22px; font-size: 11px; font-weight: 700; letter-spacing: 0; }
+    .calendar-key .swatch.makeup .mini-badge { right: 1px; bottom: 1px; width: 15px; height: 15px; font-size: 11px; }
+
+    .year {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 38px 44px;
+      margin-top: 22px;
+    }
+    .month { min-width: 0; scroll-margin-top: 62px; }
+    .month-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 12px;
+      min-height: 34px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .month-head h3 {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+    .month-zh {
+      font-family: var(--zh);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--red-deep);
+    }
+    .month-holiday {
+      display: inline-flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0 4px;
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--red-deep);
+    }
+    .month-holiday .zh { font-weight: 700; font-size: 12.5px; }
+    .month-holiday .dates { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+    .cal {
+      width: calc(100% + 8px);
+      margin: 0 -4px;
+      border-collapse: separate;
+      border-spacing: 4px;
+      table-layout: fixed;
+    }
+    .cal th {
+      padding: 1px 0 0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .07em;
+      line-height: 1.2;
+      text-align: left;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .cal th.we { color: var(--jade-deep); }
+    .cal th abbr { text-decoration: none; }
+    .cal td { height: 47px; padding: 0; vertical-align: top; }
+    .cal td.empty { height: 47px; }
+    .cell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 47px;
+      padding: 5px 5px 4px;
+      border: 1px solid transparent;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .cell .dnum {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -.01em;
+    }
+    .cell .dhours {
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      line-height: 1;
+    }
+    td.weekday .cell {
+      background: var(--paper-hi);
+      border-color: var(--line-soft);
+      color: var(--ink);
+    }
+    td.weekday .dhours { color: var(--muted); }
+    td.weekend .cell { background: var(--jade-wash); color: var(--jade-deep); }
+    td.weekend .dhours { color: var(--jade-deep); }
+    td.holiday .cell { background: var(--red); color: var(--paper-hi); }
+    td.holiday .dhours { color: var(--paper-hi); }
+    td.weekday .cell:hover { border-color: var(--ink); }
+    td.weekend .cell:hover,
+    td.holiday .cell:hover { box-shadow: inset 0 0 0 2px var(--paper-hi); }
+    .cell .badge {
+      position: absolute;
+      right: 3px;
+      bottom: 3px;
+      display: grid;
+      place-items: center;
+      width: 15px;
+      height: 15px;
+      background: var(--ink);
+      color: var(--paper-hi);
+      font-family: var(--zh);
+      font-weight: 900;
+      font-size: 11px;
+      line-height: 1;
+      border-radius: 1px;
+    }
+    .noscript {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      background: var(--paper-hi);
+      font-size: 14px;
+    }
+    .calendar-foot {
+      max-width: 51ch;
+      margin-top: 30px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+    .calendar-foot .zh { color: var(--ink); font-weight: 900; font-size: 12px; }
+    .calendar-return {
+      margin-top: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    /* Article 3 — holiday table ------------------------------------------ */
+    .table-wrap { margin-top: 22px; }
+    .holiday-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 2px solid var(--ink);
+      font-size: 14.5px;
+    }
+    .holiday-table thead th {
+      padding: 10px 16px 9px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      line-height: 1.35;
+      text-align: left;
+      text-transform: uppercase;
+      color: var(--muted);
+      vertical-align: bottom;
+    }
+    .holiday-table thead th:nth-child(3) { width: 11%; }
+    .holiday-table thead th:nth-child(2) { width: 24%; }
+    .holiday-table thead th:last-child,
+    .holiday-table tbody td:last-child,
+    .holiday-table tbody th { padding-right: 0; }
+    .holiday-table tbody tr { border-bottom: 1px solid var(--line-soft); }
+    .holiday-table tbody tr:last-child { border-bottom: 1px solid var(--ink); }
+    .holiday-table tbody tr:hover { background: var(--paper-hi); }
+    .holiday-table tbody th {
+      padding: 14px 16px 14px 0;
+      font-weight: 400;
+      text-align: left;
+      vertical-align: baseline;
+    }
+    .holiday-table tbody td {
+      padding: 14px 16px 14px 0;
+      vertical-align: baseline;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .hol-en {
+      display: block;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 1.25rem;
+      line-height: 1.15;
+      letter-spacing: -.01em;
+    }
+    .hol-zh {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--red-deep);
+    }
+    .col-dates { font-weight: 500; white-space: nowrap; }
+    .col-len { white-space: nowrap; color: var(--muted); }
+    .col-freed { line-height: 1.45; }
+
+    .makeup-note {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+      padding: 20px 22px 20px;
+      background: var(--paper-hi);
+      border: 1px solid var(--line);
+    }
+    .stamp {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      background: var(--ink);
+      color: var(--paper-hi);
+      font-family: var(--zh);
+      font-weight: 900;
+      font-size: 22px;
+      line-height: 1;
+      border-radius: 1px;
+    }
+    .makeup-note h3 {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 1.4rem;
+      line-height: 1.15;
+      letter-spacing: -.015em;
+    }
+    .makeup-note p {
+      max-width: 52ch;
+      margin-top: 7px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+    .makeup-note strong { font-weight: 600; white-space: nowrap; }
+
+    /* Colophon ------------------------------------------------------------ */
+    .colophon {
+      margin-top: 6px;
+      padding: 26px 0 34px;
+      border-top: 2px solid var(--ink);
+    }
+    .colophon-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+      gap: 28px 64px;
+    }
+    .colophon h2 {
+      margin-bottom: 12px;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 1.35rem;
+      line-height: 1.15;
+      letter-spacing: -.015em;
+    }
+    .sources {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .sources li { font-size: 13.5px; line-height: 1.5; }
+    .sources a { font-weight: 600; }
+    .sources span {
+      display: block;
+      margin-top: 2px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .colophon-note p {
+      max-width: 68ch;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      line-height: 1.62;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+    .colophon-note p:last-child { margin-bottom: 0; }
+    .colophon-note .zh { color: var(--ink); font-size: 12px; }
+    .colophon-foot {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      line-height: 1.4;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .foot-seal {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      width: 32px;
+      height: 30px;
+      background: var(--red);
+      color: var(--paper-hi);
+      font-family: var(--zh);
+      font-weight: 900;
+      font-size: 12px;
+      letter-spacing: 0;
+      line-height: 1.02;
+      transform: rotate(-2deg);
+    }
+
+    /* Responsive ---------------------------------------------------------- */
+    @media (max-width: 1119px) {
+      .year { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 38px; }
+    }
+    @media (max-width: 960px) {
+      .belt-row {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 16px;
+        padding: 20px 20px 18px;
+      }
+      .belt-info { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; align-items: end; }
+      .belt-info h3 { grid-column: 1; }
+      .belt-when { grid-column: 1; }
+      .belt-figures { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; align-self: center; }
+      .article-head { grid-template-columns: auto minmax(0, 1fr); }
+      .article-side,
+      .year-tally,
+      .tz-control { grid-column: 2; margin-top: 12px; text-align: left; }
+      .year-tally { justify-content: flex-start; }
+      .tz-control { align-items: flex-start; margin-top: 10px; }
+    }
+    @media (max-width: 760px) {
+      .page { width: min(100% - 32px, 1240px); }
+      .masthead { padding-top: 14px; }
+      .masthead-top { padding: 11px 0 9px; gap: 6px 16px; }
+      .pub-name { font-size: 11px; letter-spacing: .11em; }
+      .pub-meta { font-size: 11px; letter-spacing: .05em; }
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+        padding: 24px 0 26px;
+      }
+      .hero-mark { order: -1; gap: 12px; align-items: center; padding-bottom: 0; }
+      .seal { width: 46px; padding: 7px 0 8px; font-size: 18px; gap: 0; }
+      .hero-year { font-size: 2.35rem; line-height: .85; }
+      .hero h1 { font-size: clamp(2.85rem, 13.2vw, 4.2rem); }
+      .lead { margin-top: 14px; font-size: 16px; line-height: 1.55; }
+      .article { padding: 22px 0 36px; }
+      .article-head { column-gap: 12px; }
+      .article-num .zh { font-size: 2rem; }
+      .article-head h2 { font-size: clamp(1.55rem, 7.2vw, 2rem); }
+      .deck { margin-top: 6px; font-size: 14px; }
+      .article-side { margin-top: 9px; font-size: 11px; }
+      .tz-control select { min-height: 36px; }
+      .belts { margin-top: 18px; }
+      .belt-row { padding: 16px 14px 15px; row-gap: 14px; }
+      .belt-info { grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; }
+      .belt-info h3 { font-size: 1.35rem; }
+      .belt-when { margin-top: 4px; font-size: 11.5px; text-wrap: balance; }
+      .belt-figures { gap: 10px; }
+      .belt-figures div + div { padding-left: 10px; }
+      .belt-figures dt { font-size: 11px; letter-spacing: .07em; }
+      .belt-figures dd { font-size: 1.35rem; margin-top: 3px; }
+      .belt { height: 68px; }
+      .seg-time { font-size: 12px; }
+      .seg-kind { margin-top: 3px; }
+      .ticks { font-size: 11px; }
+      .windows { gap: 5px 16px; margin-top: 8px; }
+      .windows-times { font-size: 12.5px; gap: 0 5px; }
+      .annex-note { font-size: 12px; }
+      .year-tally { gap: 8px 22px; margin-top: 10px; }
+      .year-tally dd { font-size: 1.6rem; margin-top: 3px; }
+      .legend { gap: 9px 18px; margin-top: 16px; padding: 11px 0; font-size: 12px; }
+      .legend li { gap: 7px; }
+      .swatch { width: 27px; height: 27px; font-size: 11px; }
+      .legend-hint { font-size: 11.5px; }
+      .calendar-tools { gap: 8px 16px; }
+      .date-check input { min-height: 36px; }
+      .month-nav { margin-top: 12px; padding: 8px 0; }
+      .month-index ol { gap: 2px 12px; }
+      .calendar-key { gap: 5px 8px; padding: 6px 0; margin-top: 14px; }
+      .year { grid-template-columns: minmax(0, 1fr); gap: 30px; margin-top: 18px; }
+      .month { scroll-margin-top: 72px; }
+      .month-head { min-height: 0; padding-bottom: 7px; }
+      .cal { border-spacing: 4px; }
+      .cal td, .cal td.empty, .cell { height: 49px; }
+      .cell { padding: 5px 5px 4px; }
+      .cell .dnum { font-size: 17px; }
+      .calendar-foot { margin-top: 26px; font-size: 12px; }
+      .foot-seal { width: 30px; height: 28px; font-size: 11.5px; }
+
+      .table-wrap { margin-top: 18px; }
+      .holiday-table { border-top-width: 2px; }
+      .holiday-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      .holiday-table,
+      .holiday-table tbody,
+      .holiday-table tbody tr,
+      .holiday-table tbody th,
+      .holiday-table tbody td { display: block; width: 100%; }
+      .holiday-table tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 4px 14px;
+        padding: 14px 0 13px;
+      }
+      .holiday-table tbody tr:hover { background: transparent; }
+      .holiday-table tbody th {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: baseline;
+        gap: 9px;
+        padding: 0 0 4px;
+      }
+      .hol-en { display: inline; font-size: 1.2rem; }
+      .hol-zh { margin-top: 0; font-size: 13px; }
+      .holiday-table tbody td { padding: 0; }
+      .holiday-table tbody td::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 2px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .07em;
+        line-height: 1.3;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .holiday-table td.col-dates { grid-column: 1; }
+      .holiday-table td.col-len { grid-column: 2; text-align: right; }
+      .holiday-table td.col-freed { grid-column: 1 / -1; margin-top: 5px; }
+      .col-dates { white-space: normal; }
+      .makeup-note { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 20px; padding: 16px 16px 17px; }
+      .stamp { width: 36px; height: 36px; font-size: 18px; }
+      .makeup-note h3 { font-size: 1.3rem; }
+      .makeup-note p { font-size: 13.5px; }
+      .colophon { padding: 22px 0 28px; }
+      .colophon-grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+      .colophon-foot { gap: 7px 9px; }
+      .colophon-foot > span[aria-hidden="true"]:not(.foot-seal) { display: none; }
+      .colophon-foot > span:not(.foot-seal) { white-space: nowrap; }
+    }
+    @media (max-width: 400px) {
+      .calendar-key .ck-extra { display: none; }
+    }
+    @media (max-width: 380px) {
+      .belt-info { grid-template-columns: minmax(0, 1fr); }
+      .belt-figures { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 10px; }
+      .hero h1 { font-size: 2.75rem; }
+    }
+    @media (max-width: 340px) {
+      .calendar-key { gap: 4px 3px; letter-spacing: 0; }
+      .calendar-key .ck-item { gap: 4px; }
+      .calendar-key .swatch { width: 19px; height: 19px; }
+      .calendar-key .swatch.makeup .mini-badge { width: 14px; height: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+    @media print {
+      :root { --paper: #fff; --paper-hi: #fff; }
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .page { width: 100%; }
+      .article, .month, .belt-row, .holiday-table tr { break-inside: avoid; }
+      .calendar-article { break-before: page; }
+      .calendar-key { position: static; }
+      .skip-link { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the schedule</a>
+
+  <div class="page">
+    <header class="masthead">
+      <div class="masthead-top">
+        <p class="pub-name">DeepSeek off-peak schedule <span class="zh" lang="zh-Hans">错峰</span><span class="pub-status">Unofficial</span></p>
+        <p class="pub-meta">Calendar year 2027 <span aria-hidden="true">·</span> Beijing calendar</p>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <h1 id="page-title">The <span class="nowrap">off-peak</span> <span class="accent">year.</span></h1>
+          <p class="lead">DeepSeek API pricing runs on the Beijing clock and China’s public holiday calendar. Two peak bands mark ordinary weekdays; weekends and holidays stay off-peak around the clock.</p>
+        </div>
+        <div class="hero-mark" aria-hidden="true">
+          <div class="seal"><span lang="zh-Hans">错</span><span lang="zh-Hans">峰</span></div>
+          <p class="hero-year">2027</p>
+        </div>
+      </section>
+
+      <section class="article" id="daily" aria-labelledby="daily-title">
+        <header class="article-head">
+          <span class="article-num" aria-hidden="true"><span class="zh" lang="zh-Hans">一</span><span class="article-index">Article 1</span></span>
+          <div>
+            <h2 id="daily-title"><span class="sr-only">Article 1: </span>The daily window</h2>
+            <p class="deck">All times are shown in <span id="tz-label">Beijing time (UTC+08:00)</span><span id="tz-ref" hidden> for <span id="tz-refdate">Fri 1 Jan 2027</span></span>. <span class="nowrap">Off-peak</span> usage is billed at half the peak rate.</p>
+          </div>
+          <div class="tz-control">
+            <label for="tz-select">Time zone</label>
+            <select id="tz-select"><option value="Asia/Shanghai">Beijing (UTC+08:00)</option></select>
+          </div>
+        </header>
+
+        <div class="belts">
+          <article class="belt-row" id="belt-row-weekday" aria-labelledby="belt-weekday">
+            <div class="belt-info">
+              <h3 id="belt-weekday">Ordinary weekday</h3>
+              <p class="belt-when">Monday–Friday, not a Chinese public holiday</p>
+              <dl class="belt-figures">
+                <div><dt>Off-peak</dt><dd>17h</dd></div>
+                <div><dt>Peak</dt><dd>7h</dd></div>
+              </dl>
+            </div>
+            <div class="belt-visual">
+              <div class="belt" role="img" aria-label="24-hour bar for an ordinary weekday, Beijing time: off-peak 00:00 to 09:00, peak 09:00 to 12:00, off-peak 12:00 to 14:00, peak 14:00 to 18:00, off-peak 18:00 to 24:00.">
+                <div class="seg off s9" style="--span:9"><span class="seg-label"><span class="seg-time">00:00–09:00</span><span class="seg-kind">Off-peak</span></span></div>
+                <div class="seg peak s3" style="--span:3"><span class="seg-label"><span class="seg-time">09:00–12:00</span><span class="seg-kind">Peak</span></span></div>
+                <div class="seg off s2" style="--span:2"><span class="seg-label"><span class="seg-time">12:00–14:00</span><span class="seg-kind">Off-peak</span><span class="seg-short" aria-hidden="true">Off</span></span></div>
+                <div class="seg peak s4" style="--span:4"><span class="seg-label"><span class="seg-time">14:00–18:00</span><span class="seg-kind">Peak</span></span></div>
+                <div class="seg off s6" style="--span:6"><span class="seg-label"><span class="seg-time">18:00–24:00</span><span class="seg-kind">Off-peak</span></span></div>
+              </div>
+              <div class="ticks" id="ticks-weekday" aria-hidden="true">
+                <span style="--at:0">00:00</span><span style="--at:25">06:00</span><span style="--at:50">12:00</span><span style="--at:75">18:00</span><span style="--at:100">24:00</span>
+              </div>
+              <div class="windows">
+                <p class="windows-line" data-window="off">
+                  <span class="key off" aria-hidden="true"></span><span class="windows-label">Off-peak</span>
+                  <span class="windows-times"><strong>00:00–09:00</strong><i>·</i><strong>12:00–14:00</strong><i>·</i><strong>18:00–24:00</strong></span>
+                </p>
+                <p class="windows-line" data-window="peak">
+                  <span class="key peak" aria-hidden="true"></span><span class="windows-label">Peak</span>
+                  <span class="windows-times"><strong>09:00–12:00</strong><i>·</i><strong>14:00–18:00</strong></span>
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="belt-row" id="belt-row-allday" aria-labelledby="belt-allday">
+            <div class="belt-info">
+              <h3 id="belt-allday">Weekend or holiday</h3>
+              <p class="belt-when">Sat, Sun or any Chinese public holiday</p>
+              <dl class="belt-figures">
+                <div><dt>Off-peak</dt><dd>24h</dd></div>
+                <div><dt>Peak</dt><dd>0h</dd></div>
+              </dl>
+            </div>
+            <div class="belt-visual">
+              <div class="belt" role="img" aria-label="24-hour bar for a weekend or Chinese public holiday, Beijing time: off-peak all day, 00:00 to 24:00. No peak bands.">
+                <div class="seg off s24" style="--span:24"><span class="seg-label"><span class="seg-time">00:00–24:00</span><span class="seg-kind">Off-peak all day</span></span></div>
+              </div>
+              <div class="ticks" id="ticks-allday" aria-hidden="true">
+                <span style="--at:0">00:00</span><span style="--at:25">06:00</span><span style="--at:50">12:00</span><span style="--at:75">18:00</span><span style="--at:100">24:00</span>
+              </div>
+              <div class="windows">
+                <p class="windows-line" data-window="off">
+                  <span class="key off" aria-hidden="true"></span><span class="windows-label">Off-peak</span>
+                  <span class="windows-times"><strong>00:00–24:00</strong><i>·</i><strong>all day</strong></span>
+                </p>
+                <p class="windows-line" data-window="peak">
+                  <span class="key peak" aria-hidden="true"></span><span class="windows-label">Peak</span>
+                  <span class="windows-times"><strong>none</strong></span>
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="tz-note" id="tz-note" hidden>Bars follow the Beijing day (00:00–24:00). Times use the selected zone for the date shown above; −1d / +1d marks the previous or next local calendar day. Pick another day with Check a date to preview daylight-saving shifts.</p>
+        <p class="annex-note">Off-peak rates are 50% of peak rates. Weekend days moved to working days by China’s holiday schedule remain weekends for this rule — they stay off-peak all day. Details in <a href="#holidays">Article 3</a>.</p>
+      </section>
+
+      <section class="article calendar-article" id="calendar" aria-labelledby="calendar-title">
+        <header class="article-head">
+          <span class="article-num" aria-hidden="true"><span class="zh" lang="zh-Hans">二</span><span class="article-index">Article 2</span></span>
+          <div>
+            <h2 id="calendar-title"><span class="sr-only">Article 2: </span>The year, day by day</h2>
+            <p class="deck">Every cell is a Beijing calendar date. Jade and cinnabar cells are off-peak for all 24 hours.</p>
+          </div>
+          <dl class="year-tally" aria-label="2027 totals">
+            <div><dt>Ordinary weekdays</dt><dd>243</dd></div>
+            <div><dt>All-day off-peak</dt><dd>122</dd></div>
+          </dl>
+        </header>
+
+        <ul class="legend" aria-label="Calendar legend">
+          <li><span class="swatch ordinary" aria-hidden="true">17h</span><span><strong>Ordinary weekday</strong> · three off-peak windows</span></li>
+          <li><span class="swatch weekend" aria-hidden="true">24h</span><span><strong>Weekend</strong> · off-peak all day</span></li>
+          <li><span class="swatch holiday" aria-hidden="true">24h</span><span><strong>Public holiday</strong> · off-peak all day</span></li>
+          <li><span class="swatch makeup" aria-hidden="true"><span class="mini-badge zh" lang="zh-Hans">班</span></span><span><strong>Make-up workday</strong> · still off-peak all day</span></li>
+        </ul>
+
+        <div class="calendar-tools">
+          <p class="legend-hint">Hover a date for its exact windows, or pick one with Check a date. Dates are Beijing dates; windows use the selected time zone.</p>
+          <div class="date-check" role="group" aria-labelledby="date-check-label">
+            <label id="date-check-label" for="date-check">Check a date</label>
+            <input id="date-check" type="date" min="2027-01-01" max="2027-12-31" value="2027-01-01" autocomplete="off">
+          </div>
+        </div>
+        <p class="date-result" id="date-result" role="status" aria-live="polite" aria-atomic="true"></p>
+
+        <div class="month-nav">
+          <span class="month-index-label" aria-hidden="true">Jump to month</span>
+          <nav class="month-index" aria-label="Jump to month">
+            <ol id="month-nav-list"></ol>
+          </nav>
+        </div>
+
+        <div class="calendar-key" aria-hidden="true">
+          <span class="ck-item"><span class="swatch ordinary">17h</span>Weekday</span>
+          <span class="ck-item"><span class="swatch weekend">24h</span>Weekend</span>
+          <span class="ck-item"><span class="swatch holiday">24h</span>Holiday</span>
+          <span class="ck-item"><span class="swatch makeup"><span class="mini-badge zh" lang="zh-Hans">班</span></span>Make-up <span class="ck-extra">24h</span></span>
+        </div>
+
+        <div class="year" id="year-grid"></div>
+        <noscript><p class="noscript">Enable JavaScript to draw the month-by-month calendar. The holiday table below lists every date whose peak bands are removed by a public holiday.</p></noscript>
+
+        <p class="calendar-foot">All-day off-peak totals 122 days: 104 weekend days (including 11 holiday dates that fall on a weekend) plus 18 public-holiday weekdays. Dates marked <span class="zh" lang="zh-Hans">班</span> are weekend make-up workdays; DeepSeek’s peak rule applies only Monday–Friday, so they stay off-peak all day.</p>
+        <p class="calendar-return"><a href="#main">Back to top</a></p>
+      </section>
+
+      <section class="article holidays-article" id="holidays" aria-labelledby="holidays-title">
+        <header class="article-head">
+          <span class="article-num" aria-hidden="true"><span class="zh" lang="zh-Hans">三</span><span class="article-index">Article 3</span></span>
+          <div>
+            <h2 id="holidays-title"><span class="sr-only">Article 3: </span>Public holidays, and what they change</h2>
+            <p class="deck">China’s State Council sets seven public holidays in 2027. Every weekday inside these spans becomes off-peak all day.</p>
+          </div>
+          <p class="article-side">29 holiday dates<br>18 weekdays freed</p>
+        </header>
+
+        <div class="table-wrap">
+          <table class="holiday-table">
+            <thead>
+              <tr>
+                <th scope="col">Holiday</th>
+                <th scope="col">2027 dates</th>
+                <th scope="col">Length</th>
+                <th scope="col">Weekdays freed from peak</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span class="hol-en">New Year’s Day</span><span class="hol-zh zh" lang="zh-Hans">元旦</span></th>
+                <td class="col-dates" data-label="2027 dates">Fri 1 – Sun 3 Jan</td>
+                <td class="col-len" data-label="Length">3 days</td>
+                <td class="col-freed" data-label="Weekdays freed from peak">Fri 1 Jan</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="hol-en">Spring Festival</span><span class="hol-zh zh" lang="zh-Hans">春节</span></th>
+                <td class="col-dates" data-label="2027 dates">Fri 5 – Sat 13 Feb</td>
+                <td class="col-len" data-label="Length">9 days</td>
+                <td class="col-freed" data-label="Weekdays freed from peak">Fri 5 Feb; Mon 8 – Fri 12 Feb</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="hol-en">Qingming Festival</span><span class="hol-zh zh" lang="zh-Hans">清明节</span></th>
+                <td class="col-dates" data-label="2027 dates">Sat 3 – Mon 5 Apr</td>
+                <td class="col-len" data-label="Length">3 days</td>
+                <td class="col-freed" data-label="Weekdays freed from peak">Mon 5 Apr</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="hol-en">Labour Day</span><span class="hol-zh zh" lang="zh-Hans">劳动节</span></th>
+                <td class="col-dates" data-label="2027 dates">Sat 1 – Wed 5 May</td>
+                <td class="col-len" data-label="Length">5 days</td>
+                <td class="col-freed" data-label="Weekdays freed from peak">Mon 3 – Wed 5 May</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="hol-en">Dragon Boat Festival</span><span class="hol-zh zh" lang="zh-Hans">端午节</span></th>
+                <td class="col-dates" data-label="2027 dates">Wed 9 Jun</td>
+                <td class="col-len" data-label="Length">1 day</td>
+                <td class="col-freed" data-label="Weekdays freed from peak">Wed 9 Jun</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="hol-en">Mid-Autumn Festival</span><span class="hol-zh zh" lang="zh-Hans">中秋节</span></th>
+                <td class="col-dates" data-label="2027 dates">Wed 15 Sep</td>
+                <td class="col-len" data-label="Length">1 day</td>
+                <td class="col-freed" data-label="Weekdays freed from peak">Wed 15 Sep</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="hol-en">National Day</span><span class="hol-zh zh" lang="zh-Hans">国庆节</span></th>
+                <td class="col-dates" data-label="2027 dates">Fri 1 – Thu 7 Oct</td>
+                <td class="col-len" data-label="Length">7 days</td>
+                <td class="col-freed" data-label="Weekdays freed from peak">Fri 1 Oct; Mon 4 – Thu 7 Oct</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="makeup-note" aria-labelledby="makeup-title">
+          <span class="stamp" aria-hidden="true" lang="zh-Hans">班</span>
+          <div>
+            <h3 id="makeup-title">Make-up workdays stay <span class="nowrap">off-peak.</span></h3>
+            <p>China moves five weekend days in 2027 to working days: <strong>Sun 31 Jan</strong>, <strong>Sun 14 Feb</strong>, <strong>Sat 8 May</strong>, <strong>Sun 26 Sep</strong> and <strong>Sat 9 Oct</strong>. DeepSeek’s rule gives peak bands only to Monday–Friday (excluding public holidays) and says weekends are off-peak in full. A weekend moved to a working day is still a weekend, so these five dates stay <span class="nowrap">off-peak</span> all day.</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <div class="colophon-grid">
+        <div>
+          <h2>Sources &amp; notes</h2>
+          <ul class="sources">
+            <li>
+              <a href="https://api-docs.deepseek.com/quick_start/pricing/" rel="noreferrer">DeepSeek API · Models &amp; Pricing</a>
+              <span>Peak bands (01:00–04:00 and 06:00–10:00 UTC, Monday–Friday excluding Chinese public holidays), all-day off-peak weekends and holidays, and the 50% off-peak rate.</span>
+            </li>
+            <li>
+              <a href="https://www.gov.cn/zhengce/zhengceku/202611/content_7085102.htm" rel="noreferrer">State Council General Office · 2027 holiday arrangements</a>
+              <span>Notice 国办发明电〔2026〕10号, published 5 November 2026. <span class="zh" lang="zh-Hans">国务院办公厅关于2027年部分节假日安排的通知</span></span>
+            </li>
+          </ul>
+        </div>
+        <div class="colophon-note">
+          <p>The schedule is defined in Beijing time (UTC+08:00), and dates follow the Beijing calendar. The time zone selector converts clock windows for display; day types stay on Beijing dates. Off-peak rates are half of peak rates as published by DeepSeek; confirm current prices and terms at the official pricing page.</p>
+          <p>Unofficial reference for calendar year 2027. Not affiliated with DeepSeek. Sources checked 30 December 2026.</p>
+        </div>
+      </div>
+      <p class="colophon-foot"><span class="foot-seal" aria-hidden="true" lang="zh-Hans"><span>错</span><span>峰</span></span><span>Calendar year 2027</span><span aria-hidden="true">·</span><span>Rules on Beijing time (UTC+08:00)</span><span aria-hidden="true">·</span><span>Off-peak = half the peak rate</span></p>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const YEAR = 2027;
+      const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      const MONTHS_ZH = ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"];
+      const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+      const WEEKDAYS_FULL = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+      const HOLIDAYS = [
+        { en: "New Year’s Day", zh: "元旦", start: [1, 1], end: [1, 3] },
+        { en: "Spring Festival", zh: "春节", start: [2, 5], end: [2, 13] },
+        { en: "Qingming Festival", zh: "清明节", start: [4, 3], end: [4, 5] },
+        { en: "Labour Day", zh: "劳动节", start: [5, 1], end: [5, 5] },
+        { en: "Dragon Boat Festival", zh: "端午节", start: [6, 9], end: [6, 9] },
+        { en: "Mid-Autumn Festival", zh: "中秋节", start: [9, 15], end: [9, 15] },
+        { en: "National Day", zh: "国庆节", start: [10, 1], end: [10, 7] }
+      ];
+      const MAKEUP = new Set(["1-31", "2-14", "5-8", "9-26", "10-9"]);
+      const ASIA_SHANGHAI = "Asia/Shanghai";
+      const BEIJING_OFFSET_MIN = 480;
+      const DAY_MS = 86400000;
+      const WEEKDAY_OFFPEAK_RANGES = [[0, 540], [720, 840], [1080, 1440]];
+      const WEEKDAY_PEAK_RANGES = [[540, 720], [840, 1080]];
+      const ALLDAY_RANGES = [[0, 1440]];
+      const WEEKDAY_SEGMENTS = [
+        { kind: "off", start: 0, end: 540 },
+        { kind: "peak", start: 540, end: 720 },
+        { kind: "off", start: 720, end: 840 },
+        { kind: "peak", start: 840, end: 1080 },
+        { kind: "off", start: 1080, end: 1440 }
+      ];
+      const TICK_MINUTES = [0, 360, 720, 1080, 1440];
+      const FALLBACK_ZONES = [
+        "UTC", "Europe/London", "Europe/Paris", "Europe/Berlin", "Europe/Madrid", "Europe/Rome",
+        "Europe/Amsterdam", "Europe/Stockholm", "Europe/Warsaw", "Europe/Athens", "Europe/Istanbul",
+        "Europe/Moscow", "Africa/Cairo", "Africa/Johannesburg", "Africa/Lagos", "Africa/Nairobi",
+        "Asia/Dubai", "Asia/Karachi", "Asia/Kolkata", "Asia/Dhaka", "Asia/Bangkok", "Asia/Jakarta",
+        "Asia/Singapore", "Asia/Hong_Kong", "Asia/Taipei", "Asia/Seoul", "Asia/Tokyo",
+        "Australia/Perth", "Australia/Adelaide", "Australia/Brisbane", "Australia/Sydney",
+        "Pacific/Auckland", "Pacific/Honolulu", "America/Anchorage", "America/Los_Angeles",
+        "America/Denver", "America/Phoenix", "America/Chicago", "America/Mexico_City",
+        "America/New_York", "America/Toronto", "America/St_Johns", "America/Halifax",
+        "America/Sao_Paulo", "America/Argentina/Buenos_Aires", "America/Bogota", "America/Lima",
+        "America/Santiago"
+      ];
+
+      const TZ_STORAGE_KEY = "deeppeak-time-zone";
+      const DATE_STORAGE_KEY = "deeppeak-check-date";
+
+      let activeZone = ASIA_SHANGHAI;
+      let referenceMonth = 1;
+      let referenceDay = 1;
+
+      const key = (month, day) => `${month}-${day}`;
+      const monthShort = month => MONTHS[month - 1].slice(0, 3);
+      const lastDay = month => new Date(Date.UTC(YEAR, month, 0)).getUTCDate();
+      const dayOfWeek = (month, day) => (new Date(Date.UTC(YEAR, month - 1, day)).getUTCDay() + 6) % 7;
+
+      const holidayByDate = new Map();
+      HOLIDAYS.forEach(holiday => {
+        const [startMonth, startDay] = holiday.start;
+        const [endMonth, endDay] = holiday.end;
+        for (let month = startMonth; month <= endMonth; month++) {
+          const first = month === startMonth ? startDay : 1;
+          const last = month === endMonth ? endDay : lastDay(month);
+          for (let day = first; day <= last; day++) holidayByDate.set(key(month, day), holiday);
+        }
+      });
+
+      function holidayTag(holiday) {
+        const [month, start] = holiday.start;
+        const end = holiday.end[1];
+        const range = start === end ? `${WEEKDAYS[dayOfWeek(month, start)]} ${start}` : `${start}–${end}`;
+        return `<span class="month-holiday"><span class="zh" lang="zh-Hans">${holiday.zh}</span> ${holiday.en} <span class="dates">${range}</span></span>`;
+      }
+
+      function getDateInfo(month, day) {
+        const dow = dayOfWeek(month, day);
+        const holiday = holidayByDate.get(key(month, day)) || null;
+        if (holiday) return { kind: "holiday", dow, holiday };
+        if (dow >= 5) return { kind: "weekend", dow, holiday: null, makeup: MAKEUP.has(key(month, day)) };
+        return { kind: "weekday", dow, holiday: null };
+      }
+
+      const pad2 = value => String(value).padStart(2, "0");
+      const isBeijingZone = zone => zone === ASIA_SHANGHAI;
+      const dayCompact = days => days < 0 ? `−${Math.abs(days)}d` : `+${days}d`;
+      const dayWord = days => days < 0 ? "previous day" : "next day";
+
+      const zoneFormatters = new Map();
+      function getZoneFormatter(zone) {
+        let formatter = zoneFormatters.get(zone);
+        if (!formatter) {
+          formatter = new Intl.DateTimeFormat("en-GB", {
+            timeZone: zone,
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            hourCycle: "h23"
+          });
+          zoneFormatters.set(zone, formatter);
+        }
+        return formatter;
+      }
+
+      function localPartsAt(zone, utcMs) {
+        const parts = {};
+        for (const part of getZoneFormatter(zone).formatToParts(new Date(utcMs))) {
+          if (part.type !== "literal") parts[part.type] = part.value;
+        }
+        let hour = Number(parts.hour);
+        let dayMs = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day));
+        if (hour === 24) { hour = 0; dayMs += DAY_MS; }
+        return { hour, minute: Number(parts.minute), dayMs };
+      }
+
+      const utcAtBeijingMinutes = (month, day, minutes) =>
+        Date.UTC(YEAR, month - 1, day) + (minutes - BEIJING_OFFSET_MIN) * 60000;
+
+      const beijingTimeLabel = minutes =>
+        minutes === 1440 ? "24:00" : `${pad2(Math.floor(minutes / 60))}:${pad2(minutes % 60)}`;
+
+      function boundaryFor(month, day, minutes, zone) {
+        if (isBeijingZone(zone)) return { time: beijingTimeLabel(minutes), day: 0 };
+        const local = localPartsAt(zone, utcAtBeijingMinutes(month, day, minutes));
+        const dayOffset = Math.round((local.dayMs - Date.UTC(YEAR, month - 1, day)) / DAY_MS);
+        return { time: `${pad2(local.hour)}:${pad2(local.minute)}`, day: dayOffset };
+      }
+
+      function offsetMinutesAt(zone, utcMs) {
+        if (isBeijingZone(zone)) return BEIJING_OFFSET_MIN;
+        const local = localPartsAt(zone, utcMs);
+        return Math.round((local.dayMs + (local.hour * 60 + local.minute) * 60000 - utcMs) / 60000);
+      }
+
+      function offsetText(minutes) {
+        const sign = minutes < 0 ? "−" : "+";
+        const abs = Math.abs(minutes);
+        return `UTC${sign}${pad2(Math.floor(abs / 60))}:${pad2(abs % 60)}`;
+      }
+
+      function offsetLabel(zone, month, day) {
+        const startOffset = offsetMinutesAt(zone, utcAtBeijingMinutes(month, day, 0));
+        const endOffset = offsetMinutesAt(zone, utcAtBeijingMinutes(month, day, 1440));
+        return startOffset === endOffset
+          ? offsetText(startOffset)
+          : `${offsetText(startOffset)} to ${offsetText(endOffset)}`;
+      }
+
+      function zoneLabel(zone, month, day) {
+        return isBeijingZone(zone)
+          ? "Beijing time (UTC+08:00)"
+          : `${zone} (${offsetLabel(zone, month, day)})`;
+      }
+
+      function rangeCompact(start, end) {
+        if (start.day === 0 && end.day === 0) return `${start.time}–${end.time}`;
+        if (start.day === end.day) return `${start.time}–${end.time} (${dayCompact(start.day)})`;
+        return `${start.time}${start.day ? ` (${dayCompact(start.day)})` : ""}–${end.time}${end.day ? ` (${dayCompact(end.day)})` : ""}`;
+      }
+
+      function rangeWords(start, end) {
+        if (start.day === 0 && end.day === 0) return `${start.time}–${end.time}`;
+        if (start.day === end.day) return `${start.time}–${end.time} (${dayWord(start.day)})`;
+        return `${start.time}${start.day ? ` (${dayWord(start.day)})` : ""} to ${end.time}${end.day ? ` (${dayWord(end.day)})` : ""}`;
+      }
+
+      function windowsForDate(month, day, kind, zone) {
+        const convert = ranges => ranges.map(([start, end]) => [
+          boundaryFor(month, day, start, zone),
+          boundaryFor(month, day, end, zone)
+        ]);
+        if (kind === "weekday") {
+          return { off: convert(WEEKDAY_OFFPEAK_RANGES), peak: convert(WEEKDAY_PEAK_RANGES) };
+        }
+        return { off: convert(ALLDAY_RANGES), peak: [] };
+      }
+
+      const compactRanges = ranges => ranges.map(([start, end]) => rangeCompact(start, end)).join(", ");
+      const wordRanges = ranges => ranges.map(([start, end]) => rangeWords(start, end)).join(", ");
+
+      function describeInfo(month, day, info) {
+        const beijing = isBeijingZone(activeZone);
+        const date = `${WEEKDAYS[info.dow]} ${day} ${monthShort(month)} ${YEAR}${beijing ? "" : " (Beijing date)"}`;
+        const windows = windowsForDate(month, day, info.kind, activeZone);
+        if (beijing) {
+          if (info.kind === "holiday") {
+            return `${date} · ${info.holiday.zh} ${info.holiday.en} (public holiday) · Off-peak all day (24h, Beijing time)`;
+          }
+          if (info.kind === "weekend") {
+            return `${date} · ${info.makeup ? "Weekend make-up workday · Still off-peak all day" : "Weekend · Off-peak all day"} (24h, Beijing time)`;
+          }
+          return `${date} · Ordinary weekday · Off-peak ${compactRanges(windows.off)} · Peak ${compactRanges(windows.peak)} (Beijing time)`;
+        }
+        const zone = zoneLabel(activeZone, month, day);
+        if (info.kind === "holiday") {
+          return `${date} · ${info.holiday.zh} ${info.holiday.en} (public holiday) · Off-peak all day (24h) · ${zone}: ${wordRanges(windows.off)}`;
+        }
+        if (info.kind === "weekend") {
+          return `${date} · ${info.makeup ? "Weekend make-up workday · Still off-peak all day" : "Weekend · Off-peak all day"} (24h) · ${zone}: ${wordRanges(windows.off)}`;
+        }
+        return `${date} · Ordinary weekday · ${zone}: Off-peak ${wordRanges(windows.off)}; Peak ${wordRanges(windows.peak)}`;
+      }
+
+      function detailHTML(month, day, info) {
+        const date = `${WEEKDAYS_FULL[info.dow]} ${day} ${MONTHS[month - 1]} ${YEAR}`;
+        const beijing = isBeijingZone(activeZone);
+        if (beijing) {
+          if (info.kind === "holiday") {
+            return `${date} · <span class="zh" lang="zh-Hans">${info.holiday.zh}</span> ${info.holiday.en} (public holiday) · Off-peak all day (24h, Beijing time).`;
+          }
+          if (info.kind === "weekend") {
+            return `${date} · ${info.makeup ? "Weekend make-up workday · Still off-peak all day" : "Weekend · Off-peak all day"} (24h, Beijing time).`;
+          }
+          const windows = windowsForDate(month, day, "weekday", activeZone);
+          return `${date} · Ordinary weekday · Off-peak ${compactRanges(windows.off)} · Peak ${compactRanges(windows.peak)} (Beijing time).`;
+        }
+        const windows = windowsForDate(month, day, info.kind, activeZone);
+        const zone = zoneLabel(activeZone, month, day);
+        const base = `${date} (Beijing date)`;
+        if (info.kind === "holiday") {
+          return `${base} · <span class="zh" lang="zh-Hans">${info.holiday.zh}</span> ${info.holiday.en} (public holiday) · Off-peak all day (24h) · In ${zone}: ${wordRanges(windows.off)}.`;
+        }
+        if (info.kind === "weekend") {
+          return `${base} · ${info.makeup ? "Weekend make-up workday · Still off-peak all day" : "Weekend · Off-peak all day"} (24h) · In ${zone}: ${wordRanges(windows.off)}.`;
+        }
+        return `${base} · Ordinary weekday · In ${zone}: Off-peak ${wordRanges(windows.off)}; Peak ${wordRanges(windows.peak)}.`;
+      }
+
+      function detectedZone() {
+        try {
+          return Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+        } catch (error) {
+          return "";
+        }
+      }
+
+      function getZoneList() {
+        let zones = [];
+        try {
+          if (typeof Intl.supportedValuesOf === "function") zones = Intl.supportedValuesOf("timeZone");
+        } catch (error) {
+          zones = [];
+        }
+        if (!zones.length) zones = FALLBACK_ZONES.slice();
+        zones = zones.concat(FALLBACK_ZONES);
+        if (!zones.includes("UTC")) zones.push("UTC");
+        return [...new Set(zones)].filter(zone => zone !== ASIA_SHANGHAI).sort((a, b) => a.localeCompare(b));
+      }
+
+      function storageGet(key) {
+        try {
+          return localStorage.getItem(key);
+        } catch (error) {
+          return null;
+        }
+      }
+
+      function storageSet(key, value) {
+        try {
+          localStorage.setItem(key, value);
+        } catch (error) {
+          // Storage can be unavailable (private mode, file://); the selection still works for this visit.
+        }
+      }
+
+      function savedZone(select) {
+        const value = storageGet(TZ_STORAGE_KEY);
+        return value && Array.from(select.options).some(option => option.value === value) ? value : "";
+      }
+
+      function parseCheckDate(value) {
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || "");
+        if (!match || Number(match[1]) !== YEAR) return null;
+        const month = Number(match[2]);
+        const day = Number(match[3]);
+        if (month < 1 || month > 12 || day < 1 || day > lastDay(month)) return null;
+        return { month, day };
+      }
+
+      function savedCheckDate() {
+        const value = storageGet(DATE_STORAGE_KEY);
+        return parseCheckDate(value) ? value : "";
+      }
+
+      function buildTimezoneSelect() {
+        const select = document.getElementById("tz-select");
+        const localZone = detectedZone();
+        select.replaceChildren();
+        select.add(new Option("Beijing (UTC+08:00)", ASIA_SHANGHAI));
+        if (localZone && localZone !== ASIA_SHANGHAI) {
+          select.add(new Option(`Local device — ${localZone}`, localZone));
+        }
+        const group = document.createElement("optgroup");
+        group.label = "All time zones";
+        getZoneList().filter(zone => zone !== localZone).forEach(zone => group.append(new Option(zone, zone)));
+        select.append(group);
+        select.value = savedZone(select) || ASIA_SHANGHAI;
+      }
+
+      function buildMonth(month) {
+        const firstDow = dayOfWeek(month, 1);
+        const total = lastDay(month);
+        const tags = HOLIDAYS.filter(holiday => holiday.start[0] === month).map(holidayTag).join("");
+
+        const head = WEEKDAYS.map((name, index) =>
+          `<th scope="col" class="${index >= 5 ? "we" : ""}"><abbr title="${WEEKDAYS_FULL[index]}">${name[0]}</abbr></th>`
+        ).join("");
+
+        let cells = [];
+        for (let i = 0; i < firstDow; i++) cells.push('<td class="empty" aria-hidden="true"></td>');
+
+        for (let day = 1; day <= total; day++) {
+          const info = getDateInfo(month, day);
+          const kind = info.kind;
+          let hours = kind === "weekday" ? "17h" : "24h";
+          let badge = "";
+          if (kind === "weekend" && info.makeup) {
+            hours = "";
+            badge = '<span class="badge zh" aria-hidden="true" lang="zh-Hans">班</span>';
+          }
+          const title = describeInfo(month, day, info);
+          const hoursLabel = hours ? `<span class="dhours">${hours}</span>` : "";
+          cells.push(
+            `<td class="${kind}"><div class="cell" role="img" data-month="${month}" data-day="${day}" aria-label="${title}" title="${title}"><span class="dnum">${day}</span>${badge}${hoursLabel}</div></td>`
+          );
+        }
+
+        while (cells.length % 7 !== 0) cells.push('<td class="empty" aria-hidden="true"></td>');
+
+        let rows = "";
+        for (let i = 0; i < cells.length; i += 7) rows += `<tr>${cells.slice(i, i + 7).join("")}</tr>`;
+
+        return `<section class="month" id="month-${month}" tabindex="-1" aria-labelledby="month-${month}-title">
+          <div class="month-head">
+            <h3 id="month-${month}-title">${MONTHS[month - 1]} <span class="month-zh zh" lang="zh-Hans">${MONTHS_ZH[month - 1]}</span></h3>
+            ${tags}
+          </div>
+          <table class="cal">
+            <caption class="sr-only">${MONTHS[month - 1]} ${YEAR}</caption>
+            <thead><tr>${head}</tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </section>`;
+      }
+
+      document.getElementById("month-nav-list").innerHTML =
+        MONTHS.map((name, index) => `<li><a href="#month-${index + 1}" aria-label="${name}">${name.slice(0, 3)}</a></li>`).join("");
+      document.getElementById("year-grid").innerHTML =
+        Array.from({ length: 12 }, (_, index) => buildMonth(index + 1)).join("");
+
+      buildTimezoneSelect();
+      const dateInput = document.getElementById("date-check");
+      const dateResult = document.getElementById("date-result");
+      const tzSelect = document.getElementById("tz-select");
+
+      function windowsMarkup(ranges, suffix) {
+        const parts = ranges.map(([start, end]) => `<strong>${rangeCompact(start, end)}</strong>`);
+        if (suffix) parts.push(`<strong>${suffix}</strong>`);
+        return parts.join("<i>·</i>");
+      }
+
+      function updateBelts() {
+        const month = referenceMonth;
+        const day = referenceDay;
+        const zone = activeZone;
+        const beijing = isBeijingZone(zone);
+        const weekdayWindows = windowsForDate(month, day, "weekday", zone);
+        const alldayWindows = windowsForDate(month, day, "weekend", zone);
+        const weekdayRow = document.getElementById("belt-row-weekday");
+        const alldayRow = document.getElementById("belt-row-allday");
+
+        weekdayRow.querySelectorAll(".seg").forEach((seg, index) => {
+          const segment = WEEKDAY_SEGMENTS[index];
+          const start = boundaryFor(month, day, segment.start, zone);
+          const end = boundaryFor(month, day, segment.end, zone);
+          seg.querySelector(".seg-time").textContent = `${start.time}–${end.time}`;
+          seg.querySelector(".seg-kind").textContent = segment.kind === "off" ? "Off-peak" : "Peak";
+        });
+        const alldaySegment = alldayRow.querySelector(".seg");
+        const alldayStart = boundaryFor(month, day, 0, zone);
+        const alldayEnd = boundaryFor(month, day, 1440, zone);
+        alldaySegment.querySelector(".seg-time").textContent = `${alldayStart.time}–${alldayEnd.time}`;
+        alldaySegment.querySelector(".seg-kind").textContent = "Off-peak all day";
+
+        ["ticks-weekday", "ticks-allday"].forEach(id => {
+          const tickContainer = document.getElementById(id);
+          const ticks = tickContainer.querySelectorAll(":scope > span");
+          let hasDay = false;
+          TICK_MINUTES.forEach((minutes, index) => {
+            const boundary = boundaryFor(month, day, minutes, zone);
+            if (boundary.day) hasDay = true;
+            ticks[index].innerHTML = boundary.time + (boundary.day ? `<span class="tick-day">${dayCompact(boundary.day)}</span>` : "");
+          });
+          tickContainer.classList.toggle("has-day", hasDay);
+        });
+
+        weekdayRow.querySelector('[data-window="off"] .windows-times').innerHTML = windowsMarkup(weekdayWindows.off);
+        weekdayRow.querySelector('[data-window="peak"] .windows-times').innerHTML = windowsMarkup(weekdayWindows.peak);
+        alldayRow.querySelector('[data-window="off"] .windows-times').innerHTML = windowsMarkup(alldayWindows.off, "all day");
+        alldayRow.querySelector('[data-window="peak"] .windows-times').innerHTML = "<strong>none</strong>";
+
+        const zonePhrase = beijing ? "Beijing time" : `Beijing day shown in ${zoneLabel(zone, month, day)}`;
+        weekdayRow.querySelector(".belt").setAttribute("aria-label",
+          `24-hour bar for an ordinary weekday, ${zonePhrase}: off-peak ${wordRanges(weekdayWindows.off)}; peak ${wordRanges(weekdayWindows.peak)}.`);
+        alldayRow.querySelector(".belt").setAttribute("aria-label",
+          `24-hour bar for a weekend or Chinese public holiday, ${zonePhrase}: off-peak ${wordRanges(alldayWindows.off)} (all day); no peak bands.`);
+      }
+
+      function updateTimeLabels() {
+        const beijing = isBeijingZone(activeZone);
+        document.getElementById("tz-label").textContent = zoneLabel(activeZone, referenceMonth, referenceDay);
+        document.getElementById("tz-refdate").textContent = `${WEEKDAYS[dayOfWeek(referenceMonth, referenceDay)]} ${referenceDay} ${monthShort(referenceMonth)} ${YEAR}`;
+        document.getElementById("tz-ref").hidden = beijing;
+        document.getElementById("tz-note").hidden = beijing;
+      }
+
+      function renderDateResult() {
+        const parsed = parseCheckDate(dateInput.value);
+        if (!parsed) {
+          dateResult.textContent = "Pick a date in 2027 to see its off-peak windows.";
+          return;
+        }
+        dateResult.innerHTML = detailHTML(parsed.month, parsed.day, getDateInfo(parsed.month, parsed.day));
+      }
+
+      function updateCellDescriptions() {
+        document.querySelectorAll(".cell[data-month]").forEach(cell => {
+          const month = Number(cell.dataset.month);
+          const day = Number(cell.dataset.day);
+          const title = describeInfo(month, day, getDateInfo(month, day));
+          cell.setAttribute("aria-label", title);
+          cell.setAttribute("title", title);
+        });
+      }
+
+      function applyZone() {
+        updateTimeLabels();
+        updateBelts();
+        renderDateResult();
+        updateCellDescriptions();
+      }
+
+      function updateDateCheck() {
+        const parsed = parseCheckDate(dateInput.value);
+        if (!parsed) {
+          renderDateResult();
+          return;
+        }
+        referenceMonth = parsed.month;
+        referenceDay = parsed.day;
+        storageSet(DATE_STORAGE_KEY, dateInput.value);
+        updateTimeLabels();
+        updateBelts();
+        renderDateResult();
+      }
+
+      tzSelect.addEventListener("change", () => {
+        activeZone = tzSelect.value || ASIA_SHANGHAI;
+        storageSet(TZ_STORAGE_KEY, activeZone);
+        applyZone();
+      });
+      dateInput.addEventListener("input", updateDateCheck);
+      dateInput.addEventListener("change", updateDateCheck);
+      const savedDate = savedCheckDate();
+      if (savedDate) dateInput.value = savedDate;
+      activeZone = tzSelect.value || ASIA_SHANGHAI;
+      updateDateCheck();
+      updateCellDescriptions();
+    })();
+  </script>
+</body>
+</html>
